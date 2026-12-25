@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f8">
+<title>我的 2027 · 成长打卡</title>
+<style>
+:root{--bg:#f6f7f8;--card:#fff;--ink:#20242b;--muted:#7a818c;--line:#e9ebee;--accent:#3867e8;--soft:#edf2ff;--green:#16865b;--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif;padding:env(safe-area-inset-top) 0 calc(82px + env(safe-area-inset-bottom));}
+.app{max-width:720px;margin:auto;padding:18px 16px 24px}.top{display:flex;align-items:center;justify-content:space-between;margin:5px 2px 18px}.eyebrow{font-size:12px;color:var(--muted);letter-spacing:.08em}.title{font-size:27px;font-weight:760;letter-spacing:-.7px;margin:4px 0}.date{font-size:13px;color:var(--muted)}.iconbtn{border:1px solid var(--line);background:#fff;border-radius:13px;padding:10px 12px;font-size:13px;color:var(--ink)}
+.hero{background:#202a3a;color:white;border-radius:24px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#ffffff0b;right:-60px;top:-65px}.hero .small{font-size:12px;color:#c4ccda}.hero h2{font-size:22px;margin:8px 0 15px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#ffffff12;border:1px solid #ffffff12;border-radius:15px;padding:11px}.stat strong{display:block;font-size:22px}.stat span{font-size:11px;color:#c4ccda}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin:12px 0}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.sectionhead h3{font-size:16px;margin:0}.hint{font-size:12px;color:var(--muted)}.dateinput{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:11px;padding:8px;background:#fff;color:var(--ink)}
+.tasks{display:grid;gap:9px}.task{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;transition:.15s}.task.done{background:#f5faf7;border-color:#dcefe5}.check{width:23px;height:23px;border:1.7px solid #c7ccd3;border-radius:8px;display:grid;place-items:center;flex:none;background:white}.task.done .check{background:var(--green);border-color:var(--green);color:white}.check svg{width:14px;height:14px}.taskname{font-size:14px;font-weight:600}.taskdesc{font-size:11px;color:var(--muted);margin-top:3px}.task .tag{margin-left:auto;font-size:10px;color:var(--muted)}
+.progress{height:8px;background:#edf0f3;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:var(--accent);border-radius:20px;width:0;transition:width .2s}.progressrow{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:10px 0 7px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#f8f9fb;border-radius:14px;padding:12px}.metric label{display:block;font-size:11px;color:var(--muted);margin-bottom:7px}.metric input{width:100%;border:0;background:transparent;font:600 19px inherit;font-size:19px;font-weight:700;outline:none;color:var(--ink);min-width:0}.metric small{font-size:10px;color:var(--muted)}
+textarea{width:100%;resize:vertical;border:1px solid var(--line);border-radius:13px;padding:12px;font:14px/1.5 inherit;min-height:82px;outline:none}input:focus,textarea:focus{border-color:#9bb2ff}.btn{border:0;border-radius:13px;padding:12px 15px;background:var(--accent);color:white;font-size:14px;font-weight:650}.btn.secondary{background:#f0f2f5;color:var(--ink)}.btn.danger{background:#fff0f0;color:#b43d3d}.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.goals{display:grid;gap:13px}.goal{display:grid;gap:7px}.goalhead{display:flex;justify-content:space-between;gap:10px;font-size:13px}.goalhead span:last-child{color:var(--muted);font-size:12px}.goal .progress{height:7px}.goalinput{width:78px;border:1px solid var(--line);border-radius:9px;padding:6px;font-size:12px;text-align:right}
+.tabs{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center}.tabinner{width:min(720px,100%);display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tab{border:0;background:transparent;color:var(--muted);font-size:12px;padding:7px;border-radius:12px}.tab.active{background:var(--soft);color:var(--accent);font-weight:700}.panel{display:none}.panel.active{display:block}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{aspect-ratio:1;border-radius:9px;background:#f3f4f6;display:grid;place-items:center;font-size:11px;color:#727985}.day.hit{background:#dff3e8;color:#14754e;font-weight:700}.day.today{outline:2px solid var(--accent);outline-offset:1px}.weekday{text-align:center;color:var(--muted);font-size:10px;padding:4px}
+.historyitem{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.historyitem:last-child{border:0}.empty{font-size:13px;color:var(--muted);text-align:center;padding:22px 5px}
+.note{font-size:11px;line-height:1.55;color:var(--muted)}.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#20242b;color:white;padding:10px 14px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:10}.toast.show{opacity:1}
+@media(min-width:600px){.app{padding-top:28px}.tasks{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div><div class="eyebrow">PERSONAL GROWTH TRACKER</div><div class="title">我的 2027</div><div class="date" id="todayText"></div></div><button class="iconbtn" id="backupTop">备份数据 ↗</button></header>
+
+<section class="hero">
+ <div class="small">2027 年度进度</div><h2>把长期目标，拆成今天的行动。</h2>
+ <div class="stats">
+  <div class="stat"><strong id="daysCount">0</strong><span>打卡天数</span></div>
+  <div class="stat"><strong id="yearRate">0%</strong><span>年度任务完成率</span></div>
+  <div class="stat"><strong id="streak">0</strong><span>连续打卡天数</span></div>
+ </div>
+</section>
+
+<section id="dailyPanel" class="panel active">
+ <div class="card">
+  <div class="sectionhead"><h3>每日打卡</h3><input class="dateinput" type="date" id="checkDate"></div>
+  <div class="progressrow"><span>今日完成情况</span><strong id="dailyPercent">0%</strong></div><div class="progress"><i id="dailyBar"></i></div>
+  <div class="tasks" id="taskList"></div>
+  <div class="btnrow"><button class="btn secondary" id="clearDay">清空今日</button></div>
+ </div>
+ <div class="card">
+  <div class="sectionhead"><h3>每日记录</h3><span class="hint">保存到所选日期</span></div>
+  <div class="grid2">
+   <div class="metric"><label>体重（kg）</label><input id="weight" type="number" inputmode="decimal" placeholder="例如 68.5"><small>长期目标：90–94 kg</small></div>
+   <div class="metric"><label>累计存款（元）</label><input id="savings" type="number" inputmode="decimal" placeholder="例如 12000"><small>2027 年末目标：30,000 元</small></div>
+   <div class="metric"><label>累计阅读（本）</label><input id="books" type="number" inputmode="numeric" placeholder="例如 2"><small>年度目标：25 本</small></div>
+   <div class="metric"><label>健身次数（本周）</label><input id="workouts" type="number" inputmode="numeric" placeholder="例如 2"><small>每周目标：3–4 次</small></div>
+  </div>
+  <div style="margin-top:13px"><label class="hint" for="memo">今日备注 / 学习收获</label><textarea id="memo" placeholder="今天完成了什么？遇到什么问题？明天先做哪件事？"></textarea></div>
+  <div class="btnrow"><button class="btn" id="saveRecord">保存今日记录</button></div>
+ </div>
+</section>
+
+<section id="statsPanel" class="panel">
+ <div class="card">
+  <div class="sectionhead"><h3>2027 打卡日历</h3><span class="hint">绿色表示当天有完成打卡</span></div>
+  <div class="sectionhead"><select id="monthSelect" class="dateinput"></select><span class="hint" id="monthSummary"></span></div>
+  <div class="calendar" id="calendar"></div>
+ </div>
+ <div class="card">
+  <div class="sectionhead"><h3>年度目标进度</h3><span class="hint">按实际记录更新</span></div>
+  <div class="goals" id="goalList"></div>
+ </div>
+ <div class="card">
+  <div class="sectionhead"><h3>最近记录</h3><span class="hint">最近 10 条</span></div>
+  <div id="history"></div>
+ </div>
+</section>
+
+<section id="settingsPanel" class="panel">
+ <div class="card">
+  <div class="sectionhead"><h3>数据管理</h3><span class="hint">数据默认保存在此浏览器</span></div>
+  <p class="note">记录保存在 iPhone 当前浏览器的本地存储中。清除 Safari 网站数据、换设备或更换浏览器可能导致记录丢失。建议定期导出 JSON 备份；换设备时可导入备份文件。</p>
+  <div class="btnrow"><button class="btn" id="exportBtn">导出备份文件</button><button class="btn secondary" id="importBtn">导入备份文件</button><input type="file" id="importFile" accept="application/json,.json" hidden></div>
+ </div>
+ <div class="card">
+  <div class="sectionhead"><h3>每日任务设置</h3></div>
+  <p class="note">默认任务对应你的年度计划。每日完成情况按日期保存，后续可以在代码中调整任务名称。</p>
+  <div class="historyitem"><span>英语学习</span><span>每日建议 60 分钟</span></div>
+  <div class="historyitem"><span>Python / GIS / 遥感</span><span>每日建议 75 分钟</span></div>
+  <div class="historyitem"><span>大学专业课程</span><span>按课程进度安排</span></div>
+  <div class="historyitem"><span>日语学习</span><span>每日建议 30 分钟</span></div>
+  <div class="historyitem"><span>阅读</span><span>每日建议 30 分钟</span></div>
+  <div class="historyitem"><span>健身 / 身体活动</span><span>每周 3–4 次</span></div>
+  <div class="historyitem"><span>记账 / 财务记录</span><span>每日更新</span></div>
+ </div>
+ <div class="card">
+  <div class="sectionhead"><h3>危险操作</h3></div>
+  <p class="note">删除会清空本浏览器保存的全部打卡和记录。操作前先导出备份。</p>
+  <button class="btn danger" id="resetBtn">清空全部数据</button>
+ </div>
+</section>
+</div>
+
+<nav class="tabs"><div class="tabinner">
+ <button class="tab active" data-tab="dailyPanel">✓ 今日打卡</button>
+ <button class="tab" data-tab="statsPanel">▦ 数据统计</button>
+ <button class="tab" data-tab="settingsPanel">⚙ 数据设置</button>
+</div></nav>
+<div class="toast" id="toast"></div>
+<script>
+(()=>{
+const TASKS=[
+ ["英语学习","词汇、听力、阅读、口语或写作"],
+ ["Python / GIS / 遥感","编程、数据分析、QGIS 或 GEE"],
+ ["大学专业课程","课堂学习、作业、复习"],
+ ["日语学习","五十音、词汇、语法"],
+ ["阅读","年度目标 25 本"],
+ ["健身 / 身体活动","每周安排 3–4 次，不要求每天训练"],
+ ["记账 / 财务记录","记录收入、支出和累计存款"]
+];
+const GOALS=[
+ {name:"年末累计存款",target:30000,unit:"元",key:"savings",mode:"max"},
+ {name:"阅读",target:25,unit:"本",key:"books",mode:"max"},
+ {name:"技术项目",target:3,unit:"个",key:"projects",mode:"max"},
+ {name:"每周健身",target:4,unit:"次/周",key:"workouts",mode:"max"},
+ {name:"专业排名",target:10,unit:"名以内",key:"rank",mode:"min"}
+];
+const KEY="my2027GrowthTracker_v1";
+let data=load();
+const $=id=>document.getElementById(id);
+const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{days:{},goals:{}}}catch(e){return {days:{},goals:{}}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data))}
+function record(date){if(!data.days[date])data.days[date]={checks:{},memo:"",metrics:{}};return data.days[date]}
+function toast(msg){let t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderTasks(){let d=record($("checkDate").value);$("taskList").innerHTML=TASKS.map((t,i)=>`<div class="task ${d.checks[i]?"done":""}" data-i="${i}"><div class="check">${d.checks[i]?"<svg viewBox='0 0 20 20' fill='none'><path d='m4 10 4 4 8-9' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>":""}</div><div><div class="taskname">${t[0]}</div><div class="taskdesc">${t[1]}</div></div><span class="tag">${d.checks[i]?"已完成":"待完成"}</span></div>`).join("");
+$("taskList").querySelectorAll(".task").forEach(el=>el.addEventListener("click",()=>{let r=record($("checkDate").value),i=el.dataset.i;r.checks[i]=!r.checks[i];if(!r.checks[i])delete r.checks[i];persist();renderTasks();renderOverview()}));let n=Object.values(d.checks).filter(Boolean).length,p=Math.round(n/TASKS.length*100);$("dailyPercent").textContent=p+"%";$("dailyBar").style.width=p+"%"}
+function loadFields(){let d=record($("checkDate").value);$("weight").value=d.metrics.weight??"";$("savings").value=d.metrics.savings??"";$("books").value=d.metrics.books??"";$("workouts").value=d.metrics.workouts??"";$("memo").value=d.memo||"";renderTasks()}
+function saveRecord(){let d=record($("checkDate").value);d.metrics={};["weight","savings","books","workouts"].forEach(k=>{let v=$(k).value;if(v!=="")d.metrics[k]=Number(v)});d.memo=$("memo").value;persist();renderOverview();renderStats();toast("记录已保存")}
+function allDates(){return Object.keys(data.days).sort()}
+function doneDates(){return allDates().filter(k=>Object.values(data.days[k].checks||{}).some(Boolean))}
+function renderOverview(){let dates=doneDates().filter(d=>d.startsWith("2027"));$("daysCount").textContent=dates.length;let total=0,done=0;Object.entries(data.days).filter(([d])=>d.startsWith("2027")).forEach(([d,r])=>{total+=TASKS.length;done+=Object.values(r.checks||{}).filter(Boolean).length});$("yearRate").textContent=total?Math.round(done/total*100)+"%":"0%";let set=new Set(dates),cur=new Date("2027-01-01T12:00:00");let streak=0;for(let i=0;i<365;i++){let ds=`2027-${String(cur.getMonth()+1).padStart(2,"0")}-${String(cur.getDate()).padStart(2,"0")}`;if(set.has(ds))streak++;else streak=0;cur.setDate(cur.getDate()+1)}$("streak").textContent=streak}
+function renderStats(){let ms=$("monthSelect");if(!ms.options.length){for(let i=0;i<12;i++){let o=document.createElement("option");o.value=i;o.textContent=`2027 年 ${i+1} 月`;ms.appendChild(o)}}let m=Number(ms.value||0),first=new Date(2027,m,1),offset=first.getDay(),count=new Date(2027,m+1,0).getDate(),html=["日","一","二","三","四","五","六"].map(x=>`<div class="weekday">${x}</div>`).join("");for(let i=0;i<offset;i++)html+="<div></div>";let hits=0;for(let d=1;d<=count;d++){let ds=`2027-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`,hit=!!(data.days[ds]&&Object.values(data.days[ds].checks||{}).some(Boolean));if(hit)hits++;html+=`<div class="day ${hit?"hit":""} ${ds===today()?"today":""}" data-date="${ds}">${d}</div>`}$("calendar").innerHTML=html;$("monthSummary").textContent=`${hits} 天有打卡`;$("calendar").querySelectorAll("[data-date]").forEach(el=>el.addEventListener("click",()=>{$("checkDate").value=el.dataset.date;loadFields();document.querySelector('[data-tab="dailyPanel"]').click()}));
+let metrics={};allDates().filter(d=>d.startsWith("2027")).forEach(d=>{let x=data.days[d].metrics||{};Object.keys(x).forEach(k=>{if(k==="savings"||k==="books"||k==="workouts")metrics[k]=Math.max(metrics[k]||0,Number(x[k])||0)})});
+let g=data.goals||{};let vals=[metrics.savings||0,metrics.books||0,Number(g.projects)||0,metrics.workouts||0,Number(g.rank)||0];$("goalList").innerHTML=GOALS.map((goal,i)=>{let v=vals[i],pct=goal.key==="rank"?(v?Math.min(100,goal.target/v*100):0):Math.min(100,v/goal.target*100);return `<div class="goal"><div class="goalhead"><strong>${goal.name}</strong><span>${v||0} / ${goal.target} ${goal.unit}</span></div><div class="progress"><i style="width:${pct}%"></i></div></div>`}).join("");
+let recent=allDates().filter(d=>d.startsWith("2027")).reverse().slice(0,10);$("history").innerHTML=recent.length?recent.map(d=>{let r=data.days[d],n=Object.values(r.checks||{}).filter(Boolean).length;return `<div class="historyitem"><span>${d} · ${n}/${TASKS.length} 项</span><span>${r.memo?escapeHTML(r.memo.slice(0,22)):""}</span></div>`}).join(""):'<div class="empty">还没有 2027 年的记录</div>'}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="my-2027-growth-backup.json";a.click();URL.revokeObjectURL(url);toast("备份文件已导出")}
+function importData(file){let reader=new FileReader();reader.onload=()=>{try{let x=JSON.parse(reader.result);if(!x.days||typeof x.days!=="object")throw Error();if(!confirm("导入会覆盖当前浏览器中的记录，确定继续吗？"))return;data=x;persist();loadFields();renderOverview();renderStats();toast("备份导入成功")}catch(e){alert("文件格式不正确，无法导入")}};reader.readAsText(file)}
+$("checkDate").value=today();$("todayText").textContent=new Date().toLocaleDateString("zh-CN",{year:"numeric",month:"long",day:"numeric",weekday:"long"});loadFields();renderOverview();renderStats();
+$("checkDate").addEventListener("change",loadFields);$("saveRecord").addEventListener("click",saveRecord);$("clearDay").addEventListener("click",()=>{if(confirm("清空所选日期的全部打卡？")){let d=record($("checkDate").value);d.checks={};persist();renderTasks();renderOverview();toast("已清空今日打卡")}});
+$("monthSelect").addEventListener("change",renderStats);$("backupTop").addEventListener("click",exportData);$("exportBtn").addEventListener("click",exportData);$("importBtn").addEventListener("click",()=>$("importFile").click());$("importFile").addEventListener("change",e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value=""});
+$("resetBtn").addEventListener("click",()=>{if(confirm("确定删除所有打卡和记录？此操作无法撤销。建议先备份。")){localStorage.removeItem(KEY);data={days:{},goals:{}};loadFields();renderOverview();renderStats();toast("本地数据已清空")}});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));if(b.dataset.tab==="statsPanel")renderStats()}));
+})();
+</script>
+</body>
+</html>
